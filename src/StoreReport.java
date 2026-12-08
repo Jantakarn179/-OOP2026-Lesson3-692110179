@@ -9,7 +9,8 @@ public class StoreReport {
         this.storeName = storeName;
     }
 
-    static void printHeader() {
+    // fix 1: was "static void printHeader()" - it uses storeName, so it must be an instance method
+    void printHeader() {
         System.out.println("=== " + storeName + " ===");
         reportsPrinted++;
     }
@@ -19,12 +20,12 @@ public class StoreReport {
     }
 
     static int getReportsPrinted() {     // must stay static
-        return this.reportsPrinted;
+        return reportsPrinted;           // fix 2: was "this.reportsPrinted" - no "this" in a static method
     }
 
     public static void main(String[] args) {
         StoreReport r = new StoreReport("Campus Store");
-        printHeader();
-        printFooter();
+        r.printHeader();                 // fix 3: was "printHeader();" - an instance method needs an object
+        r.printFooter();
     }
 }
